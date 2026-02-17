@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elizabeth Figueroa Photography | Reporte Estrategico</title>
+
+    <!-- Fonts: Playfair Display (editorial headlines) + DM Sans (clean body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Warm Editorial -- consulting deliverable
+           =========================================== */
+        :root {
+            --bg-primary: #FFFBF5;
+            --bg-secondary: #F5EFE6;
+            --bg-card: #FFFFFF;
+            --bg-dark: #1C1917;
+            --bg-dark-secondary: #292524;
+
+            --text-primary: #1C1917;
+            --text-secondary: #57534E;
+            --text-tertiary: #A8A29E;
+            --text-on-dark: #FAFAF9;
+            --text-on-dark-secondary: #D6D3D1;
+
+            --accent: #B45309;
+            --accent-light: #D97706;
+            --accent-bg: rgba(180, 83, 9, 0.08);
+            --accent-border: rgba(180, 83, 9, 0.2);
+
+            --teal: #0E7490;
+            --teal-light: #06B6D4;
+            --teal-bg: rgba(14, 116, 144, 0.08);
+
+            --green: #15803D;
+            --green-bg: rgba(21, 128, 61, 0.08);
+
+            --red: #B91C1C;
+            --red-bg: rgba(185, 28, 28, 0.08);
+
+            --border: #E7E5E4;
+            --border-light: #F5F5F4;
+
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 0.75rem;
+            --space-lg: 1rem;
+            --space-xl: 1.5rem;
+            --space-2xl: 2rem;
+            --space-3xl: 3rem;
+            --space-4xl: 4rem;
+
+            --slide-padding: clamp(2rem, 5vw, 5rem);
+
+            --fs-xs: 0.75rem;
+            --fs-sm: 0.875rem;
+            --fs-base: 1rem;
+            --fs-lg: 1.125rem;
+            --fs-xl: 1.25rem;
+            --fs-2xl: 1.5rem;
+            --fs-3xl: 2rem;
+            --fs-4xl: 2.5rem;
+            --fs-5xl: 3.5rem;
+
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --duration-micro: 0.3s;
+            --duration-normal: 0.6s;
+            --reveal-distance: 20px;
+
+            --card-radius: 12px;
+            --card-padding: 1.5rem;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 1000;
+            transition: width 0.3s var(--ease-smooth);
+            width: 0%;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: var(--space-xl);
+            right: var(--space-xl);
+            font-family: var(--font-body);
+            font-size: var(--fs-sm);
+            color: var(--text-tertiary);
+            z-index: 100;
+            letter-spacing: 0.05em;
+        }
+
+        .slide-counter .current {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: var(--slide-padding);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide--title {
+            background: var(--bg-dark);
+            color: var(--text-on-dark);
+            text-align: center;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .slide--title .slide-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xl);
+        }
+
+        .title-badge {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            padding: var(--space-xs) var(--space-lg);
+            border-radius: 100px;
+        }
+
+        .title-main {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            max-width: 800px;
+        }
+
+        .title-sub {
+            font-size: var(--fs-lg);
+            color: var(--text-on-dark-secondary);
+            max-width: 550px;
+            line-height: 1.5;
+        }
+
+        .title-meta {
+            display: flex;
+            gap: var(--space-2xl);
+            font-size: var(--fs-sm);
+            color: var(--text-on-dark-secondary);
+            margin-top: var(--space-xl);
+        }
+
+        .title-meta span {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .title-meta .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-light);
+            display: inline-block;
+        }
+
+        .slide--dark {
+            background: var(--bg-dark);
+            color: var(--text-on-dark);
+        }
+
+        .slide--dark .text-secondary {
+            color: var(--text-on-dark-secondary);
+        }
+
+        .slide--accent {
+            background: var(--bg-dark);
+            color: var(--text-on-dark);
+            text-align: center;
+        }
+
+        .slide--accent .slide-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .section-number {
+            font-family: var(--font-display);
+            font-size: var(--fs-5xl);
+            font-weight: 700;
+            color: var(--accent-light);
+            opacity: 0.4;
+            line-height: 1;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: var(--fs-lg);
+            color: var(--text-on-dark-secondary);
+            max-width: 600px;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--space-lg);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: var(--fs-2xl);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: var(--space-md);
+        }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+        }
+
+        .slide--dark .eyebrow {
+            color: var(--accent-light);
+        }
+
+        .text-secondary { color: var(--text-secondary); }
+        .text-accent { color: var(--accent); }
+        .text-teal { color: var(--teal); }
+        .highlight { color: var(--accent); font-weight: 600; }
+
+        .big-number {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent);
+        }
+
+        .slide--dark .big-number { color: var(--accent-light); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-xl); }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--card-radius);
+            padding: var(--card-padding);
+            border: 1px solid var(--border);
+        }
+
+        .card--accent { border-color: var(--accent-border); background: var(--accent-bg); }
+        .card--teal { border-color: rgba(14, 116, 144, 0.2); background: var(--teal-bg); }
+        .card--dark { background: var(--bg-dark-secondary); border: 1px solid rgba(255,255,255,0.08); }
+
+        .card-label {
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .card-value {
+            font-family: var(--font-display);
+            font-size: var(--fs-3xl);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--space-xs);
+        }
+
+        .card-note { font-size: var(--fs-sm); color: var(--text-secondary); }
+        .slide--dark .card-note { color: var(--text-on-dark-secondary); }
+        .slide--dark .card-label { color: rgba(255,255,255,0.4); }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+
+        .data-table th {
+            text-align: left;
+            font-weight: 600;
+            font-size: var(--fs-xs);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .data-table td {
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table .text-right { text-align: right; }
+        .data-table .text-center { text-align: center; }
+
+        .slide--dark .data-table th { color: rgba(255,255,255,0.4); border-bottom-color: rgba(255,255,255,0.1); }
+        .slide--dark .data-table td { border-bottom-color: rgba(255,255,255,0.06); }
+
+        .badge {
+            display: inline-block;
+            font-size: var(--fs-xs);
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 100px;
+            letter-spacing: 0.02em;
+        }
+
+        .badge--high { background: var(--accent-bg); color: var(--accent); }
+        .badge--critical { background: var(--red-bg); color: var(--red); }
+        .badge--good { background: var(--green-bg); color: var(--green); }
+        .badge--neutral { background: rgba(0,0,0,0.05); color: var(--text-secondary); }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            font-size: var(--fs-base);
+            line-height: 1.5;
+        }
+
+        .feature-list .icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .check-icon { color: var(--green); }
+        .arrow-icon { color: var(--accent); }
+        .x-icon { color: var(--red); }
+
+        .phase-bar { display: flex; gap: 4px; margin-bottom: var(--space-2xl); border-radius: 8px; overflow: hidden; }
+        .phase-segment { height: 8px; border-radius: 4px; }
+        .phase-segment--1 { background: var(--accent); flex: 2; }
+        .phase-segment--2 { background: var(--teal); flex: 4; }
+        .phase-segment--3 { background: var(--green); flex: 6; }
+
+        .phase-labels { display: flex; gap: 4px; margin-bottom: var(--space-3xl); }
+        .phase-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-tertiary); }
+        .phase-label--1 { flex: 2; color: var(--accent); }
+        .phase-label--2 { flex: 4; color: var(--teal); }
+        .phase-label--3 { flex: 6; color: var(--green); }
+
+        .quote-block {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            font-style: italic;
+            line-height: 1.4;
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            padding: var(--space-2xl) 0;
+        }
+
+        .quote-block::before {
+            content: '\201C';
+            font-size: 6rem;
+            position: absolute;
+            top: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent);
+            opacity: 0.15;
+            font-style: normal;
+            line-height: 1;
+        }
+
+        .quote-source {
+            font-family: var(--font-body);
+            font-size: var(--fs-sm);
+            font-style: normal;
+            color: var(--text-tertiary);
+            margin-top: var(--space-lg);
+            display: block;
+        }
+
+        .divider { width: 60px; height: 3px; background: var(--accent); border: none; margin: var(--space-lg) 0; }
+        .divider--center { margin-left: auto; margin-right: auto; }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: var(--fs-xs);
+            color: var(--text-tertiary);
+            margin-top: auto;
+            padding-top: var(--space-2xl);
+        }
+
+        .slide--dark .slide-footer { color: rgba(255,255,255,0.3); }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(var(--reveal-distance));
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+
+        .reveal:nth-child(2) { transition-delay: 0.08s; }
+        .reveal:nth-child(3) { transition-delay: 0.16s; }
+        .reveal:nth-child(4) { transition-delay: 0.24s; }
+        .reveal:nth-child(5) { transition-delay: 0.32s; }
+        .reveal:nth-child(6) { transition-delay: 0.40s; }
+        .reveal:nth-child(7) { transition-delay: 0.48s; }
+
+        .reveal-children > * {
+            opacity: 0;
+            transform: translateY(var(--reveal-distance));
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal-children > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+        .slide.visible .reveal-children > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+        .slide.visible .reveal-children > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+        .slide.visible .reveal-children > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            bottom: var(--space-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: var(--fs-xs);
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            z-index: 100;
+        }
+
+        .keyboard-hint.hidden { opacity: 0; pointer-events: none; }
+
+        .key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 24px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 10px;
+            background: var(--bg-card);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { transition: opacity var(--duration-micro) ease; transform: none; }
+            .reveal-children > * { transition: opacity var(--duration-micro) ease; transform: none; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
+
+        @media (max-width: 1023px) {
+            :root { --duration-normal: 0.4s; --reveal-distance: 15px; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --duration-normal: 0.35s; --reveal-distance: 12px; --card-padding: 1rem; }
+            .slide { padding: var(--space-xl) var(--space-lg); }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .title-meta { flex-direction: column; gap: var(--space-sm); }
+            .slide-footer { flex-direction: column; gap: var(--space-xs); text-align: center; }
+            .slide-counter { bottom: var(--space-lg); right: var(--space-lg); }
+            .keyboard-hint { display: none; }
+            .data-table { font-size: var(--fs-xs); }
+            .data-table th, .data-table td { padding: var(--space-sm) var(--space-md); }
+            .phase-labels { flex-direction: column; gap: var(--space-sm); }
+            .quote-block { font-size: 1.25rem; }
+            h2 { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            :root { --duration-normal: 0.3s; --reveal-distance: 10px; }
+            .slide { padding: var(--space-lg); }
+            .card-value { font-size: var(--fs-2xl); }
+            .big-number { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="slide-counter" id="slideCounter">
+        <span class="current">01</span> / <span class="total">18</span>
+    </div>
+
+    <div class="keyboard-hint" id="keyboardHint">
+        <span class="key">&darr;</span> o <span class="key">Espacio</span> para navegar
+    </div>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 1: PORTADA
+         ============================================ -->
+    <section class="slide slide--title" data-slide="1">
+        <div class="bg-glow" style="width:600px;height:600px;background:rgba(180,83,9,0.15);top:-200px;right:-200px;"></div>
+        <div class="bg-glow" style="width:400px;height:400px;background:rgba(14,116,144,0.1);bottom:-100px;left:-100px;"></div>
+        <div class="slide-inner">
+            <div class="title-badge reveal">Investigacion de Mercado y Hoja de Ruta Estrategica</div>
+            <h1 class="title-main reveal">Elizabeth Figueroa Photography</h1>
+            <p class="title-sub reveal">Una estrategia basada en datos para convertirte en la primera -- y unica -- fotografa bilingue de familias en Katy.</p>
+            <div class="title-meta reveal">
+                <span><span class="dot"></span> Katy, Texas</span>
+                <span><span class="dot"></span> Febrero 2026</span>
+                <span><span class="dot"></span> Poppy Marketing & Consulting</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 2: LA OPORTUNIDAD
+         ============================================ -->
+    <section class="slide slide--dark" data-slide="2">
+        <div class="bg-glow" style="width:500px;height:500px;background:rgba(180,83,9,0.12);top:20%;right:-10%;"></div>
+        <div class="slide-inner">
+            <p class="eyebrow reveal">La Oportunidad</p>
+            <h2 class="reveal" style="color:var(--text-on-dark); margin-bottom:var(--space-3xl);">Cuatro numeros que definen tu mercado.</h2>
+            <div class="grid-4 reveal-children">
+                <div class="card card--dark">
+                    <div class="card-label">Poblacion de Greater Katy</div>
+                    <div class="card-value" style="color:var(--accent-light);">340K+</div>
+                    <div class="card-note">Creciendo 4.25% anual. Fulshear es el suburbio afluente de mas rapido crecimiento en EE.UU.</div>
+                </div>
+                <div class="card card--dark">
+                    <div class="card-label">Poblacion Hispana</div>
+                    <div class="card-value" style="color:var(--accent-light);">28.7%</div>
+                    <div class="card-note">Casi 1 de cada 3 residentes. El area metropolitana de Houston agrego 74,310 residentes hispanos en un solo ano.</div>
+                </div>
+                <div class="card card--dark">
+                    <div class="card-label">Ingreso Familiar Promedio</div>
+                    <div class="card-value" style="color:var(--accent-light);">$107K</div>
+                    <div class="card-note">Cinco Ranch: $157K. El 21% de las familias ganan $200K+. La fotografia es accesible aqui.</div>
+                </div>
+                <div class="card card--dark">
+                    <div class="card-label">Fotografas Bilingues de Familia</div>
+                    <div class="card-value" style="color:var(--accent-light);">0</div>
+                    <div class="card-note">De 21 competidores analizados, cero ofrecen servicios bilingues de retratos familiares. Tu eres duena de este espacio.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 3: TAMANO DEL MERCADO
+         ============================================ -->
+    <section class="slide" data-slide="3">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Tamano del Mercado</p>
+            <h2 class="reveal">El mercado de fotografia en Katy vale entre $3.7M y $10.8M al ano.</h2>
+            <p class="text-secondary reveal" style="margin-bottom:var(--space-2xl);max-width:700px;">50,000-55,000 hogares con hijos. 45.2% de todos los hogares. Un estimado de 9,150-15,475 sesiones fotograficas anuales en todos los tipos de servicio.</p>
+
+            <div class="reveal" style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tipo de Servicio</th>
+                            <th class="text-center">Sesiones Anuales Est.</th>
+                            <th class="text-center">Ingreso Promedio</th>
+                            <th class="text-center">Ingreso del Mercado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Retratos Familiares</strong></td>
+                            <td class="text-center">5,000 - 8,250</td>
+                            <td class="text-center">$300 - $500</td>
+                            <td class="text-center">$1.5M - $4.1M</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quincea&ntilde;eras</strong></td>
+                            <td class="text-center">650 - 1,100</td>
+                            <td class="text-center">$1,950 - $3,500</td>
+                            <td class="text-center">$1.3M - $3.9M</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Recien Nacido + Primer Ano</strong></td>
+                            <td class="text-center">1,400 - 2,500</td>
+                            <td class="text-center">$300 - $500</td>
+                            <td class="text-center">$420K - $1.3M</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Maternidad</strong></td>
+                            <td class="text-center">600 - 1,125</td>
+                            <td class="text-center">$350 - $500</td>
+                            <td class="text-center">$210K - $563K</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Otros Eventos</strong></td>
+                            <td class="text-center">1,500 - 2,500</td>
+                            <td class="text-center">$200 - $400</td>
+                            <td class="text-center">$300K - $1.0M</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="slide-footer reveal">
+                <span>Fuentes: Datos confirmados del Censo de EE.UU. y Katy EDC</span>
+                <span>Poppy Marketing & Consulting</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 4: SECCION -- COMPETENCIA
+         ============================================ -->
+    <section class="slide slide--accent" data-slide="4">
+        <div class="slide-inner">
+            <div class="section-number reveal">02</div>
+            <h2 class="section-title reveal">Panorama Competitivo</h2>
+            <p class="section-subtitle reveal">21 fotografos analizados en Katy, Fulshear, Cypress, Sugar Land y el oeste de Houston.</p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 5: HALLAZGOS COMPETITIVOS
+         ============================================ -->
+    <section class="slide" data-slide="5">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Lo Que Encontramos</p>
+            <h2 class="reveal">17 de 21 competidores solo trabajan en ingles.</h2>
+
+            <div class="grid-2 reveal-children" style="margin-top:var(--space-xl);">
+                <div>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="icon x-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+                            <span>Cero fotografas bilingues de retratos familiares en Greater Katy</span>
+                        </li>
+                        <li>
+                            <span class="icon x-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+                            <span>Ningun competidor usa WhatsApp para reservaciones</span>
+                        </li>
+                        <li>
+                            <span class="icon x-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+                            <span>14 de 21 esconden sus precios detras de formularios de contacto</span>
+                        </li>
+                        <li>
+                            <span class="icon x-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+                            <span>Nadie atiende bautizos, primeras comuniones ni eventos culturales en espanol</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="card card--accent" style="margin-bottom:var(--space-lg);">
+                        <div class="card-label">Solo 2 Fotografos Bilingues</div>
+                        <div class="card-note" style="margin-top:var(--space-sm);">
+                            <strong>Juan Huerta</strong> -- solo quincea&ntilde;eras/eventos, desde $1,950<br>
+                            <strong>Mar&iacute;n Fotograf&iacute;a</strong> -- solo eventos, espanol primario, pocas resenas
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label">Lider del Mercado por Resenas</div>
+                        <div class="card-note" style="margin-top:var(--space-sm);">
+                            <strong>John Glaser Photography</strong> -- 210 resenas en Google, 4.9 estrellas. Usa estrategia de concursos para generar resenas. Solo ingles.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-footer reveal">
+                <span>Basado en datos publicos de sitios web, Yelp, Google y WeddingWire</span>
+                <span>Poppy Marketing & Consulting</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 6: EL ESPACIO EN BLANCO
+         ============================================ -->
+    <section class="slide slide--dark" data-slide="6">
+        <div class="bg-glow" style="width:500px;height:500px;background:rgba(180,83,9,0.12);bottom:10%;left:-10%;"></div>
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Tu Ventaja</p>
+            <h2 class="reveal" style="color:var(--text-on-dark);">El espacio que nadie esta llenando.</h2>
+            <p class="reveal" style="color:var(--text-on-dark-secondary);margin-bottom:var(--space-2xl);max-width:650px;">En un mercado donde casi 1 de cada 3 residentes es hispano, con $2.7 billones en poder adquisitivo nacional, ninguna fotografa de familias habla su idioma.</p>
+
+            <div class="grid-2 reveal-children">
+                <div class="card card--dark">
+                    <div style="color:var(--accent-light);font-weight:700;margin-bottom:var(--space-sm);">Fotografia Familiar Bilingue</div>
+                    <div class="card-note">Cero competencia directa. Eres la unica fotografa bilingue de retratos familiares en Greater Katy.</div>
+                </div>
+                <div class="card card--dark">
+                    <div style="color:var(--accent-light);font-weight:700;margin-bottom:var(--space-sm);">Reservaciones por WhatsApp</div>
+                    <div class="card-note">56% de los adultos hispanos usan WhatsApp. 98% de tasa de apertura. Ningun competidor lo ofrece como canal de reservacion.</div>
+                </div>
+                <div class="card card--dark">
+                    <div style="color:var(--accent-light);font-weight:700;margin-bottom:var(--space-sm);">Cobertura de Eventos Culturales</div>
+                    <div class="card-note">Bautizos, primeras comuniones, presentaciones de tres a&ntilde;os -- desatendidos por todos los estudios que solo hablan ingles.</div>
+                </div>
+                <div class="card card--dark">
+                    <div style="color:var(--accent-light);font-weight:700;margin-bottom:var(--space-sm);">Puente Quincea&ntilde;era-Familia</div>
+                    <div class="card-note">Nadie conecta clientes de fotografia de eventos con relaciones continuas de retratos familiares. $1,950+ por evento.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 7: AUDITORIA DEL SITIO WEB
+         ============================================ -->
+    <section class="slide" data-slide="7">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Estado Actual</p>
+            <h2 class="reveal">Tu sitio de Pixieset no puede posicionarse. La migracion es necesaria.</h2>
+            <p class="text-secondary reveal" style="margin-bottom:var(--space-2xl);max-width:650px;">Auditamos 10 categorias. El SEO es una falla critica. La plataforma es estructuralmente incapaz de soportar tu crecimiento.</p>
+
+            <div class="reveal" style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th class="text-center">Calificacion</th>
+                            <th>Hallazgo Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>SEO</strong></td>
+                            <td class="text-center"><span class="badge badge--critical">Critico</span></td>
+                            <td>Solo 1 pagina indexada. Sin sitemap, sin schema, sin blog. El subdominio da toda la autoridad a Pixieset.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Claridad de Oferta</strong></td>
+                            <td class="text-center"><span class="badge badge--critical">Pobre</span></td>
+                            <td>Sin pagina de servicios. Sin precios. Los visitantes no pueden auto-calificarse.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contenido Bilingue</strong></td>
+                            <td class="text-center"><span class="badge badge--critical">Ninguno</span></td>
+                            <td>Cero contenido en espanol en el sitio. El 28.7% del mercado es invisible para ti.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Senales de Confianza</strong></td>
+                            <td class="text-center"><span class="badge badge--high">Debil</span></td>
+                            <td>Sin testimonios, sin resenas de Google, sin GBP. La unica senal son los 17K seguidores de Instagram (fuera del sitio).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flujo de Conversion</strong></td>
+                            <td class="text-center"><span class="badge badge--high">Pobre</span></td>
+                            <td>3-4 clics para contactar. Sin boton de reserva. Sin WhatsApp. Sin recorrido guiado.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="reveal" style="margin-top:var(--space-xl);font-size:var(--fs-sm);color:var(--text-secondary);"><strong>Veredicto:</strong> Mantener Pixieset solo para entrega de galerias. Construir un sitio nuevo en un dominio propio.</p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 8: SECCION -- ESTRATEGIA
+         ============================================ -->
+    <section class="slide slide--accent" data-slide="8">
+        <div class="slide-inner">
+            <div class="section-number reveal">03</div>
+            <h2 class="section-title reveal">La Estrategia</h2>
+            <p class="section-subtitle reveal">Precios, voz de marca y la infraestructura que necesitas para convertir interes en reservaciones.</p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 9: ESTRATEGIA DE PRECIOS
+         ============================================ -->
+    <section class="slide" data-slide="9">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Precios</p>
+            <h2 class="reveal">Tres niveles. Anclados en la mediana del mercado. El servicio bilingue esta incluido.</h2>
+
+            <div class="reveal" style="overflow-x:auto;margin-top:var(--space-xl);">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Caracteristica</th>
+                            <th class="text-center">Momento<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">$275 - $325</span></th>
+                            <th class="text-center" style="background:var(--accent-bg);border-radius:8px 8px 0 0;">Recuerdos<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">$450 - $525</span></th>
+                            <th class="text-center">Legado<br><span style="font-weight:400;text-transform:none;letter-spacing:0;">$750 - $900</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Duracion de la Sesion</td>
+                            <td class="text-center">30 min</td>
+                            <td class="text-center" style="background:var(--accent-bg);">60 min</td>
+                            <td class="text-center">90 min</td>
+                        </tr>
+                        <tr>
+                            <td>Imagenes Digitales Editadas</td>
+                            <td class="text-center">10 - 15</td>
+                            <td class="text-center" style="background:var(--accent-bg);">20 - 25</td>
+                            <td class="text-center">35 - 40</td>
+                        </tr>
+                        <tr>
+                            <td>Locaciones</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center" style="background:var(--accent-bg);">1 - 2</td>
+                            <td class="text-center">2+</td>
+                        </tr>
+                        <tr>
+                            <td>Cambios de Ropa</td>
+                            <td class="text-center">--</td>
+                            <td class="text-center" style="background:var(--accent-bg);">1</td>
+                            <td class="text-center">2+</td>
+                        </tr>
+                        <tr>
+                            <td>Consultoria de Vestuario</td>
+                            <td class="text-center">--</td>
+                            <td class="text-center" style="background:var(--accent-bg);">--</td>
+                            <td class="text-center">Incluido</td>
+                        </tr>
+                        <tr>
+                            <td>Licencia de Impresion</td>
+                            <td class="text-center">Si</td>
+                            <td class="text-center" style="background:var(--accent-bg);">Si</td>
+                            <td class="text-center">Si</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="reveal" style="margin-top:var(--space-xl);font-size:var(--fs-sm);color:var(--text-secondary);">
+                <strong>Recuerdos</strong> es el ancla. El 60-70% de las reservaciones deberian caer aqui. Legado hace que Recuerdos parezca una gran oferta. El servicio bilingue y el acceso por WhatsApp estan incluidos en todos los niveles -- no son extras.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 10: VOZ DE MARCA
+         ============================================ -->
+    <section class="slide slide--dark" data-slide="10">
+        <div class="bg-glow" style="width:400px;height:400px;background:rgba(180,83,9,0.12);top:10%;left:60%;"></div>
+        <div class="slide-inner" style="text-align:center;">
+            <p class="eyebrow reveal">Tu Mensaje</p>
+            <div class="quote-block reveal">
+                Tu familia. Tu historia.<br>Bellamente contada.
+                <span class="quote-source">Your family. Your story. Beautifully told.</span>
+            </div>
+            <hr class="divider divider--center reveal">
+            <p class="reveal" style="color:var(--text-on-dark-secondary);max-width:600px;margin:0 auto;font-size:var(--fs-base);">
+                Calido. Cultural. Bilingue. Premium pero accesible. Este mensaje habla al corazon emocional de la fotografia familiar -- preservacion, legado, identidad -- a traves de un lente que resuena con familias hispanas sin excluir a clientes de habla inglesa.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 11: ESTRATEGIA DE WHATSAPP
+         ============================================ -->
+    <section class="slide" data-slide="11">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Comunicacion</p>
+            <h2 class="reveal">WhatsApp es la puerta de entrada para las familias hispanas.</h2>
+
+            <div class="grid-3 reveal-children" style="margin-top:var(--space-xl);">
+                <div class="card card--accent">
+                    <div class="card-value text-accent" style="font-size:var(--fs-4xl);">56%</div>
+                    <div class="card-note">de los adultos hispanos en EE.UU. usan WhatsApp -- 2.5 veces mas que los adultos blancos (23%)</div>
+                </div>
+                <div class="card card--accent">
+                    <div class="card-value text-accent" style="font-size:var(--fs-4xl);">98%</div>
+                    <div class="card-note">tasa de apertura de mensajes en WhatsApp vs. 20% para correo electronico. Tu consulta nunca se pierde.</div>
+                </div>
+                <div class="card card--accent">
+                    <div class="card-value text-accent" style="font-size:var(--fs-4xl);">0</div>
+                    <div class="card-note">competidores en Katy usan WhatsApp como canal de reservacion. Tu serias la primera.</div>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top:var(--space-2xl);padding:var(--space-xl);background:var(--bg-secondary);border-radius:var(--card-radius);">
+                <p style="font-size:var(--fs-sm);color:var(--text-secondary);"><strong>Como funciona:</strong> Un boton prominente de WhatsApp en tu sitio web y en tu bio de Instagram. La clienta toca, manda un mensaje. Tu respondes en su idioma con una plantilla calida y estructurada. La confianza se construye de inmediato. La friccion baja a casi cero.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 12: SECCION -- PLAN DE 90 DIAS
+         ============================================ -->
+    <section class="slide slide--accent" data-slide="12">
+        <div class="slide-inner">
+            <div class="section-number reveal">04</div>
+            <h2 class="section-title reveal">El Plan de 90 Dias</h2>
+            <p class="section-subtitle reveal">Tres fases. Fundacion, visibilidad, conversion. Todo se construye sobre lo anterior.</p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 13: VISION GENERAL DEL PLAN
+         ============================================ -->
+    <section class="slide" data-slide="13">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Hoja de Ruta</p>
+            <h2 class="reveal">De invisible a reservada en 90 dias.</h2>
+
+            <div class="reveal" style="margin-top:var(--space-xl);">
+                <div class="phase-bar">
+                    <div class="phase-segment phase-segment--1"></div>
+                    <div class="phase-segment phase-segment--2"></div>
+                    <div class="phase-segment phase-segment--3"></div>
+                </div>
+                <div class="phase-labels">
+                    <div class="phase-label phase-label--1">Semanas 1-2</div>
+                    <div class="phase-label phase-label--2">Semanas 3-6</div>
+                    <div class="phase-label phase-label--3">Semanas 7-12</div>
+                </div>
+            </div>
+
+            <div class="grid-3 reveal-children">
+                <div class="card" style="border-top:3px solid var(--accent);">
+                    <h3 style="color:var(--accent);font-size:var(--fs-xl);">Fase 1: Fundacion</h3>
+                    <ul class="feature-list" style="font-size:var(--fs-sm);">
+                        <li><span class="icon arrow-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Configurar Google Business Profile</span></li>
+                        <li><span class="icon arrow-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Registrar dominio propio</span></li>
+                        <li><span class="icon arrow-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>WhatsApp Business activo</span></li>
+                        <li><span class="icon arrow-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Paquetes de precios finalizados</span></li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top:3px solid var(--teal);">
+                    <h3 style="color:var(--teal);font-size:var(--fs-xl);">Fase 2: Visibilidad</h3>
+                    <ul class="feature-list" style="font-size:var(--fs-sm);">
+                        <li><span class="icon" style="color:var(--teal);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Sitio web bilingue en linea</span></li>
+                        <li><span class="icon" style="color:var(--teal);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Publicaciones en GBP + campana de resenas</span></li>
+                        <li><span class="icon" style="color:var(--teal);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>10+ listados en directorios locales</span></li>
+                        <li><span class="icon" style="color:var(--teal);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Promo de portafolio (20% desc., 10 cupos)</span></li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top:3px solid var(--green);">
+                    <h3 style="color:var(--green);font-size:var(--fs-xl);">Fase 3: Conversion</h3>
+                    <ul class="feature-list" style="font-size:var(--fs-sm);">
+                        <li><span class="icon" style="color:var(--green);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Calendario de contenido activo</span></li>
+                        <li><span class="icon" style="color:var(--green);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Evento de mini sesiones de primavera</span></li>
+                        <li><span class="icon" style="color:var(--green);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Programa de referidos activo</span></li>
+                        <li><span class="icon" style="color:var(--green);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span>Decision sobre expansion a quincea&ntilde;eras</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 14: POTENCIAL DE INGRESOS
+         ============================================ -->
+    <section class="slide slide--dark" data-slide="14">
+        <div class="bg-glow" style="width:400px;height:400px;background:rgba(14,116,144,0.12);top:20%;right:5%;"></div>
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Potencial de Ingresos</p>
+            <h2 class="reveal" style="color:var(--text-on-dark);">Como se ve esto financieramente.</h2>
+
+            <div class="grid-3 reveal-children" style="margin-top:var(--space-2xl);">
+                <div class="card card--dark">
+                    <div class="card-label">Conservador (Construyendo)</div>
+                    <div class="card-value" style="color:var(--accent-light);">$56K - $84K</div>
+                    <div class="card-note">160-240 sesiones/ano a $350 promedio. Ritmo de medio tiempo mientras construyes infraestructura.</div>
+                </div>
+                <div class="card card--dark" style="border:1px solid var(--accent-light);">
+                    <div class="card-label">Moderado (Tiempo Completo)</div>
+                    <div class="card-value" style="color:var(--accent-light);">$122K - $162K</div>
+                    <div class="card-note">270-360 sesiones/ano a $450 promedio. Volumen de reservaciones a tiempo completo con Recuerdos como ancla.</div>
+                </div>
+                <div class="card card--dark">
+                    <div class="card-label">Premium (+ Quincea&ntilde;eras)</div>
+                    <div class="card-value" style="color:var(--accent-light);">$150K - $173K</div>
+                    <div class="card-note">250 familiares + 15-24 quincea&ntilde;eras a $2,500 promedio. Mayor ingreso, mayor compromiso.</div>
+                </div>
+            </div>
+
+            <p class="reveal" style="margin-top:var(--space-2xl);color:var(--text-on-dark-secondary);font-size:var(--fs-sm);max-width:700px;">
+                El premium bilingue no se trata de cobrar mas por sesion. Se trata de acceder a un grupo de demanda -- familias hispanas, quincea&ntilde;eras, bautizos -- al que los fotografos que solo hablan ingles estructuralmente no pueden llegar.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 15: METRICAS DE EXITO
+         ============================================ -->
+    <section class="slide" data-slide="15">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Midiendo el Exito</p>
+            <h2 class="reveal">Metas mensuales para los primeros 90 dias.</h2>
+
+            <div class="reveal" style="overflow-x:auto;margin-top:var(--space-xl);">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Metrica</th>
+                            <th class="text-center">Mes 1</th>
+                            <th class="text-center">Mes 2</th>
+                            <th class="text-center">Mes 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Consultas Totales</strong></td>
+                            <td class="text-center">10</td>
+                            <td class="text-center">20</td>
+                            <td class="text-center">30</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reservaciones Confirmadas</strong></td>
+                            <td class="text-center">4</td>
+                            <td class="text-center">8</td>
+                            <td class="text-center">12</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tasa de Conversion</strong></td>
+                            <td class="text-center">40%</td>
+                            <td class="text-center">40%</td>
+                            <td class="text-center">40%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ingreso Promedio/Reservacion</strong></td>
+                            <td class="text-center">$350</td>
+                            <td class="text-center">$400</td>
+                            <td class="text-center">$400+</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resenas en Google (Acumuladas)</strong></td>
+                            <td class="text-center">5</td>
+                            <td class="text-center">12</td>
+                            <td class="text-center">20</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ingreso Mensual Est.</strong></td>
+                            <td class="text-center"><strong>$1,400</strong></td>
+                            <td class="text-center"><strong>$3,200</strong></td>
+                            <td class="text-center"><strong>$4,800</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="reveal" style="margin-top:var(--space-xl);font-size:var(--fs-sm);color:var(--text-secondary);">
+                Revisiones mensuales el 1ro de cada mes. 30 minutos. Comparamos resultados reales vs. metas, revisamos indicadores de decision y ajustamos la estrategia.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 16: LO QUE YA TIENES
+         ============================================ -->
+    <section class="slide" data-slide="16">
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Lo Que Ya Tienes</p>
+            <h2 class="reveal">No estas empezando de cero.</h2>
+
+            <div class="grid-2 reveal-children" style="margin-top:var(--space-xl);">
+                <div class="card">
+                    <div style="font-weight:700;margin-bottom:var(--space-sm);">17,000 Seguidores en Instagram</div>
+                    <div class="card-note">La mayoria de los competidores tienen 1K-5K. Ya tienes reconocimiento y confianza construida. El problema no es visibilidad -- es infraestructura de conversion.</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight:700;margin-bottom:var(--space-sm);">Fluidez Bilingue Nativa</div>
+                    <div class="card-note">Esto no es algo que se pueda comprar ni fingir. Tu nombre, tu idioma, tu entendimiento cultural -- es una ventaja estructural.</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight:700;margin-bottom:var(--space-sm);">Portafolio de Alta Calidad</div>
+                    <div class="card-note">El trabajo en tu sitio actual es bueno. Las imagenes hablan. El problema no es talento -- es descubribilidad y presentacion.</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight:700;margin-bottom:var(--space-sm);">Momento Perfecto del Mercado</div>
+                    <div class="card-note">Greater Katy es uno de los suburbios de mas rapido crecimiento en EE.UU. Fulshear crecio 27% en un solo ano. Nuevas familias llegan todos los dias.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 17: VICTORIAS RAPIDAS
+         ============================================ -->
+    <section class="slide slide--dark" data-slide="17">
+        <div class="bg-glow" style="width:500px;height:500px;background:rgba(21,128,61,0.1);bottom:10%;right:-10%;"></div>
+        <div class="slide-inner">
+            <p class="eyebrow reveal">Esta Semana</p>
+            <h2 class="reveal" style="color:var(--text-on-dark);">Cuatro acciones que no cuestan nada y lo cambian todo.</h2>
+
+            <div class="grid-2 reveal-children" style="margin-top:var(--space-2xl);">
+                <div class="card card--dark" style="border-left:3px solid var(--accent-light);">
+                    <div class="card-label">1. Google Business Profile</div>
+                    <div style="color:var(--text-on-dark);font-weight:500;margin-top:var(--space-sm);">Configurar como negocio de area de servicio. Gratis. Desbloquea busqueda local, Google Maps y resenas. Impacto en 1-2 semanas.</div>
+                    <div class="card-note" style="margin-top:var(--space-sm);"><span class="badge badge--good">Gratis</span></div>
+                </div>
+                <div class="card card--dark" style="border-left:3px solid var(--accent-light);">
+                    <div class="card-label">2. WhatsApp Business</div>
+                    <div style="color:var(--text-on-dark);font-weight:500;margin-top:var(--space-sm);">Descargar la app. Configurar perfil de negocio con horarios, servicios y respuesta automatica en EN/ES. Listo en una hora.</div>
+                    <div class="card-note" style="margin-top:var(--space-sm);"><span class="badge badge--good">Gratis</span></div>
+                </div>
+                <div class="card card--dark" style="border-left:3px solid var(--accent-light);">
+                    <div class="card-label">3. Dominio Propio</div>
+                    <div style="color:var(--text-on-dark);font-weight:500;margin-top:var(--space-sm);">Registrar elizabethfigueroa.com (o el mejor disponible). Eres duena de tu identidad en linea. Necesario antes de cualquier trabajo de SEO.</div>
+                    <div class="card-note" style="margin-top:var(--space-sm);"><span class="badge badge--neutral">~$12/ano</span></div>
+                </div>
+                <div class="card card--dark" style="border-left:3px solid var(--accent-light);">
+                    <div class="card-label">4. Resenas en Google</div>
+                    <div style="color:var(--text-on-dark);font-weight:500;margin-top:var(--space-sm);">Contactar a clientes anteriores y pedir resenas honestas. Proporcionar el enlace directo. Incluso 5 resenas cambian tu credibilidad de la noche a la manana.</div>
+                    <div class="card-note" style="margin-top:var(--space-sm);"><span class="badge badge--good">Gratis</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         DIAPOSITIVA 18: CIERRE / PROXIMOS PASOS
+         ============================================ -->
+    <section class="slide slide--title" data-slide="18">
+        <div class="bg-glow" style="width:600px;height:600px;background:rgba(180,83,9,0.12);bottom:-200px;left:-200px;"></div>
+        <div class="bg-glow" style="width:300px;height:300px;background:rgba(14,116,144,0.08);top:-50px;right:10%;"></div>
+        <div class="slide-inner" style="text-align:center;">
+            <p class="eyebrow reveal" style="color:var(--accent-light);">Proximos Pasos</p>
+            <h2 class="reveal" style="color:var(--text-on-dark);font-family:var(--font-display);font-size:clamp(1.75rem,4vw,2.75rem);">Lo que necesitamos de ti para comenzar.</h2>
+            <hr class="divider divider--center reveal" style="margin-bottom:var(--space-2xl);">
+
+            <div class="grid-2 reveal-children" style="max-width:800px;margin:0 auto;text-align:left;">
+                <div>
+                    <ul class="feature-list" style="color:var(--text-on-dark);">
+                        <li>
+                            <span class="icon check-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                            <span>Confirmar direccion del negocio y numero de telefono</span>
+                        </li>
+                        <li>
+                            <span class="icon check-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                            <span>Aclarar la nota de ubicacion "577-449"</span>
+                        </li>
+                        <li>
+                            <span class="icon check-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                            <span>Revisar y aprobar paquetes de precios</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="feature-list" style="color:var(--text-on-dark);">
+                        <li>
+                            <span class="icon check-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                            <span>Reunir 3-5 testimonios de clientes</span>
+                        </li>
+                        <li>
+                            <span class="icon check-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                            <span>Seleccionar 20-30 imagenes de portafolio por categoria</span>
+                        </li>
+                        <li>
+                            <span class="icon check-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span>
+                            <span>Confirmar fecha de inicio del proyecto</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top:var(--space-4xl);color:var(--text-on-dark-secondary);">
+                <p style="font-size:var(--fs-base);margin-bottom:var(--space-sm);">Preparado por</p>
+                <p style="font-size:var(--fs-xl);font-weight:600;color:var(--text-on-dark);">Poppy Marketing & Consulting</p>
+                <p style="font-size:var(--fs-sm);margin-top:var(--space-xs);">Katy, Texas &middot; Febrero 2026</p>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.totalSlides = this.slides.length;
+                this.isScrolling = false;
+                this.init();
+            }
+
+            init() {
+                this.setupIntersectionObserver();
+                this.setupKeyboardNav();
+                this.setupWheelNav();
+                this.setupTouchNav();
+                this.updateProgressBar();
+                this.updateSlideCounter();
+                document.querySelector('.slide-counter .total').textContent =
+                    String(this.totalSlides).padStart(2, '0');
+                this.hasNavigated = false;
+            }
+
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const slideIndex = Array.from(this.slides).indexOf(entry.target);
+                            if (slideIndex !== -1) {
+                                this.currentSlide = slideIndex;
+                                this.updateProgressBar();
+                                this.updateSlideCounter();
+                            }
+                        }
+                    });
+                }, { threshold: 0.3 });
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    this.hideKeyboardHint();
+                    switch(e.key) {
+                        case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                            e.preventDefault(); this.nextSlide(); break;
+                        case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                            e.preventDefault(); this.prevSlide(); break;
+                        case 'Home': e.preventDefault(); this.goToSlide(0); break;
+                        case 'End': e.preventDefault(); this.goToSlide(this.totalSlides - 1); break;
+                    }
+                });
+            }
+
+            setupWheelNav() {
+                let lastWheelTime = 0;
+                const wheelThreshold = 900;
+                document.addEventListener('wheel', (e) => {
+                    if (Date.now() - lastWheelTime < wheelThreshold) return;
+                    this.hideKeyboardHint();
+                    if (e.deltaY > 50) { this.nextSlide(); lastWheelTime = Date.now(); }
+                    else if (e.deltaY < -50) { this.prevSlide(); lastWheelTime = Date.now(); }
+                }, { passive: true });
+            }
+
+            setupTouchNav() {
+                let touchStartY = 0, touchStartX = 0;
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.touches[0].clientY;
+                    touchStartX = e.touches[0].clientX;
+                }, { passive: true });
+                document.addEventListener('touchend', (e) => {
+                    const diffY = touchStartY - e.changedTouches[0].clientY;
+                    const diffX = touchStartX - e.changedTouches[0].clientX;
+                    if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 50) {
+                        this.hideKeyboardHint();
+                        if (diffY > 0) this.nextSlide(); else this.prevSlide();
+                    }
+                }, { passive: true });
+            }
+
+            nextSlide() { if (this.currentSlide < this.totalSlides - 1) this.goToSlide(this.currentSlide + 1); }
+            prevSlide() { if (this.currentSlide > 0) this.goToSlide(this.currentSlide - 1); }
+
+            goToSlide(index) {
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                this.currentSlide = index;
+                this.updateProgressBar();
+                this.updateSlideCounter();
+            }
+
+            updateProgressBar() {
+                document.getElementById('progressBar').style.width = ((this.currentSlide + 1) / this.totalSlides) * 100 + '%';
+            }
+
+            updateSlideCounter() {
+                document.querySelector('.slide-counter .current').textContent = String(this.currentSlide + 1).padStart(2, '0');
+            }
+
+            hideKeyboardHint() {
+                if (!this.hasNavigated) {
+                    this.hasNavigated = true;
+                    document.getElementById('keyboardHint').classList.add('hidden');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => { new SlidePresentation(); });
+    </script>
+
+</body>
+</html>
